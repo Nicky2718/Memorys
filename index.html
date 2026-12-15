@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis recuerdos de ti</title>
+  <meta name="description" content="Una página con recuerdos, hecha para ti.">
+  <meta name="theme-color" content="#FBF4EA">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Música de fondo: reemplaza musica.mp3 en la raíz del repositorio para cambiar la canción -->
+  <audio id="audio" src="musica.mp3" loop preload="none"></audio>
+  <button id="musica" class="music" type="button" aria-label="Poner música" aria-pressed="false">
+    <svg class="music__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    <svg class="music__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+  </button>
+
+  <header class="hero">
+    <h1>Mis recuerdos de ti</h1>
+    <p class="hero__sub">Cada recuerdo viene tapado. Tú decides cuáles abrir.</p>
+
+    <section class="counter" aria-labelledby="contador-titulo">
+      <h2 id="contador-titulo" class="counter__title">Llevamos juntos</h2>
+      <div class="counter__grid" role="timer">
+        <div class="counter__cell"><span class="counter__num" data-unit="dias">0</span><span class="counter__label" data-label="dias">días</span></div>
+        <div class="counter__cell"><span class="counter__num" data-unit="horas">00</span><span class="counter__label" data-label="horas">horas</span></div>
+        <div class="counter__cell"><span class="counter__num" data-unit="minutos">00</span><span class="counter__label" data-label="minutos">minutos</span></div>
+        <div class="counter__cell"><span class="counter__num" data-unit="segundos">00</span><span class="counter__label" data-label="segundos">segundos</span></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <!-- Galería en cascada -->
+    <section class="deck" id="recuerdos" aria-labelledby="recuerdos-titulo">
+      <h2 id="recuerdos-titulo" class="section-title">Lo que guardé</h2>
+      <div class="stack" id="stack">
+        <p class="stack__hint" id="hint">Aquí van a ir cayendo los recuerdos.</p>
+      </div>
+      <div class="ribbon-wrap">
+        <button id="cinta" class="ribbon" type="button">
+          <span class="ribbon__main" id="cinta-texto">Tirar de la cinta</span>
+          <span class="ribbon__count" id="cinta-cuenta">0 de 4</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Muro de mensajes -->
+    <section class="wall" id="mensajes" aria-labelledby="mensajes-titulo">
+      <h2 id="mensajes-titulo" class="section-title">Lo que no cabe en una foto</h2>
+      <div class="wall__notes" id="notas"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Desde el 10 de diciembre de 2026, a las 08:46.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
